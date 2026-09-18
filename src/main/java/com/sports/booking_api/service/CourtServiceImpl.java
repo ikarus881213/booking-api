@@ -4,6 +4,8 @@ import com.sports.booking_api.entity.Court;
 import com.sports.booking_api.repository.CourtRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class CourtServiceImpl implements CourtService {
 
@@ -15,6 +17,23 @@ public class CourtServiceImpl implements CourtService {
 
     @Override
     public Court createCourt(Court court) {
+        return courtRepository.save(court);
+    }
+
+    @Override
+    public Court getCourtById(Long id) {
+        return courtRepository.findById(id).orElseThrow(() -> new RuntimeException("court not found with id " + id));
+    }
+
+    @Override
+    public List<Court> getAllCourts() {
+        return courtRepository.findAll();
+    }
+
+    @Override
+    public Court deactivateCourt(Long id) {
+        Court court = getCourtById(id);
+        court.setIsActive(false);
         return courtRepository.save(court);
     }
 }
