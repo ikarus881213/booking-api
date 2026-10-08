@@ -31,6 +31,23 @@ public class BookingServiceImpl implements BookingService{
             throw new RuntimeException("Booking already exists with this schedule");
         }
     }
+
+    @Override
+    public Booking getBookingById(Long id) {
+        return bookingRepository.findById(id).orElseThrow(() -> new RuntimeException("booking not found with id " + id));
+    }
+
+    @Override
+    public Booking updateBookingStatus(Long id, BookingStatus status) {
+        Booking booking = getBookingById(id);
+        booking.setStatus(status);
+        return bookingRepository.save(booking);
+    }
+
+    @Override
+    public List<Booking> getAllBookings() {
+        return bookingRepository.findAll();
+    }
 }
 
 
