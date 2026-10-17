@@ -1,5 +1,6 @@
 package com.sports.booking_api.service;
 
+import com.sports.booking_api.dto.CreateCourtRequest;
 import com.sports.booking_api.entity.Court;
 import com.sports.booking_api.repository.CourtRepository;
 import org.springframework.stereotype.Service;
@@ -16,7 +17,11 @@ public class CourtServiceImpl implements CourtService {
     }
 
     @Override
-    public Court createCourt(Court court) {
+    public Court createCourt(CreateCourtRequest request) {
+        Court court = new Court();
+        court.setName(request.getName());
+        court.setSportType(request.getSportType());
+        court.setPricePerHour(request.getPricePerHour());
         return courtRepository.save(court);
     }
 

@@ -17,13 +17,13 @@ import java.time.LocalDateTime;
 public class Booking {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
-    String clientName;
+    private Long id;
+    private String clientName;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "court_id", nullable = false)
-    Court court;
-    LocalDateTime startTime;
-    LocalDateTime endTime;
+    private Court court;
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
     @Enumerated(EnumType.STRING)
-    BookingStatus status;
+    private BookingStatus status;
 }

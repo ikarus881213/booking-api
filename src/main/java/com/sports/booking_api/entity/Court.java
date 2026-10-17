@@ -17,12 +17,12 @@ import java.math.BigDecimal;
 public class Court {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
-    String name;
+    private Long id;
+    private String name;
     @Enumerated(EnumType.STRING)
-    SportType sportType;
+    private SportType sportType;
     @Column(precision = 10, scale = 2)
-    BigDecimal pricePerHour;
+    private BigDecimal pricePerHour;
     @Column(nullable = false)
-    Boolean isActive  = true;
+    private Boolean isActive  = true;
 }
